@@ -8,6 +8,7 @@ const testRoutes = require("./routes/testRoutes");
 const eventRoutes = require("./routes/eventRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
 const paymentSettingsRoutes = require("./routes/paymentSettingsRoutes");
+const orderRoutes = require("./routes/orderRoutes");
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use("/api/test", testRoutes);
 app.use("/api/events", eventRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/payment-settings", paymentSettingsRoutes);
+app.use("/api/orders", orderRoutes);
 
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
