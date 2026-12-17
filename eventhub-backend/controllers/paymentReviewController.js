@@ -1,5 +1,7 @@
+
 const Ticket = require("../models/Ticket");
 const Order = require("../models/Order");
+const { generateDigitalTickets } = require("./digitalTicketController");
 
 // Get orders awaiting manual payment verification
 const getPendingPayments = async (req, res) => {
@@ -28,6 +30,7 @@ const getPendingPayments = async (req, res) => {
 };
 
 
+// Approve manual payment
 const approvePayment = async (req, res) => {
   const mongoose = require("mongoose");
   const session = await mongoose.startSession();
@@ -42,10 +45,10 @@ const approvePayment = async (req, res) => {
     }
 
     let approvedOrder;
+    let digitalTickets;
 
     await session.withTransaction(async () => {
 
-      // Find an order belonging to this organiser
       const order = await Order.findOne({
         _id: orderId,
         organiser: req.organiserId
@@ -98,12 +101,16 @@ const approvePayment = async (req, res) => {
       order.paymentStatus = "paid";
       await order.save({ session });
 
+      // Generate individual digital tickets and QR codes
+      digitalTickets = await generateDigitalTickets(order, session);
+
       approvedOrder = order;
     });
 
     res.status(200).json({
       message: "Payment approved successfully",
-      order: approvedOrder
+      order: approvedOrder,
+      digitalTickets
     });
 
   } catch (error) {
@@ -136,6 +143,8 @@ const approvePayment = async (req, res) => {
   }
 };
 
+
+// Reject manual payment
 const rejectPayment = async (req, res) => {
   try {
     const { orderId, reason } = req.body;
@@ -183,6 +192,7 @@ const rejectPayment = async (req, res) => {
     });
   }
 };
+
 
 module.exports = {
   getPendingPayments,
