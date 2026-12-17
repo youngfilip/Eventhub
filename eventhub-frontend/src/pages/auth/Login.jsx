@@ -1,37 +1,52 @@
 
 import { Link } from "react-router-dom";
 
+import FormContainer from "../../components/FormContainer";
+import Input from "../../components/Input";
+import Button from "../../components/Button";
+
+import "./Login.css";
+
 function Login() {
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        // Backend login integration will come later.
+    };
+
     return (
-        <div>
-            <h1>Welcome Back</h1>
-            <p>Log in to your EventHub account.</p>
+        <div className="auth-page">
+            <FormContainer
+                title="Welcome Back"
+                subtitle="Log in to your EventHub account."
+                onSubmit={handleSubmit}
+                className="auth-card"
+            >
+                <Input
+                    label="Email Address"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                />
 
-            <form>
-                <div>
-                    <label htmlFor="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email"
-                    />
-                </div>
+                <Input
+                    label="Password"
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                />
 
-                <div>
-                    <label htmlFor="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Enter your password"
-                    />
-                </div>
+                <Button type="submit" size="large" className="auth-submit">
+                    Login
+                </Button>
 
-                <button type="submit">Login</button>
-            </form>
-
-            <p>
-                Don't have an account? <Link to="/register">Register</Link>
-            </p>
+                <p className="auth-switch">
+                    Don't have an account?{" "}
+                    <Link to="/register">Create an account</Link>
+                </p>
+            </FormContainer>
         </div>
     );
 }
