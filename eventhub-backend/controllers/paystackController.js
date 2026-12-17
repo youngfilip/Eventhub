@@ -3,6 +3,7 @@ const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const PaymentSettings = require("../models/PaymentSettings");
 const Ticket = require("../models/Ticket");
+const { generateDigitalTickets } = require("./digitalTicketController");
 
 // Initialize Paystack payment
 const initializePayment = async (req, res) => {
@@ -213,7 +214,13 @@ const verifyPayment = async (req, res) => {
 
         await currentOrder.save({ session });
 
-        verifiedOrder = currentOrder;
+        // Generate individual digital tickets and QR codes
+        const digitalTickets = await generateDigitalTickets(currentOrder, session);
+
+        verifiedOrder = {
+          ...currentOrder.toObject(),
+          digitalTickets
+        };
       });
 
     } finally {

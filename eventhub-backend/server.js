@@ -13,6 +13,7 @@ const manualPaymentRoutes = require("./routes/manualPaymentRoutes");
 const paymentReviewRoutes = require("./routes/paymentReviewRoutes");
 const publicPaymentRoutes = require("./routes/publicPaymentRoutes");
 const paystackRoutes = require("./routes/paystackRoutes");
+const ticketVerificationRoutes = require("./routes/ticketVerificationRoutes");
 
 const app = express();
 
@@ -28,6 +29,7 @@ app.use("/api/manual-payments", manualPaymentRoutes);
 app.use("/api/payment-reviews", paymentReviewRoutes);
 app.use("/api/public/payments", publicPaymentRoutes);
 app.use("/api/paystack", paystackRoutes);
+app.use("/api/ticket-verification", ticketVerificationRoutes);
 
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
