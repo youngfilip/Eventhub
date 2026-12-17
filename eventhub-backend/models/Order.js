@@ -98,6 +98,11 @@ const orderSchema = new mongoose.Schema({
             "rejected"
         ],
         default: "pending"
+    },
+
+    paymentRejectionReason: {
+        type: String,
+        default: ""
     }
 
 }, { timestamps: true });
