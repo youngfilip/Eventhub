@@ -7,6 +7,7 @@ const protect = require("../middleware/authMiddleware");
 const {
     createEvent,
     getMyEvents,
+    getPublishedEvents,
     updateEvent,
     deleteEvent
 } = require("../controllers/eventController");
@@ -22,5 +23,8 @@ router.put("/:id", protect, updateEvent);
 
 // Delete event
 router.delete("/:id", protect, deleteEvent);
+
+// Get all published events (public)
+router.get("/", getPublishedEvents);
 
 module.exports = router;

@@ -1,0 +1,125 @@
+
+.home-page {
+    width: 100%;
+}
+
+.hero-section {
+    background: linear-gradient(120deg, #172554, #1d4ed8);
+    color: #ffffff;
+    padding: 100px 7%;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.hero-tagline {
+    display: inline-block;
+    color: #bfdbfe;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.hero-content h1 {
+    color: #ffffff;
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+.hero-content p {
+    max-width: 600px;
+    color: #dbeafe;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-actions a {
+    text-decoration: none;
+}
+
+.search-section {
+    padding: 65px 20px;
+    text-align: center;
+    background: #ffffff;
+}
+
+.search-section h2,
+.featured-events-section h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.search-section p,
+.section-heading p {
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.search-section .search-bar {
+    margin: 0 auto;
+}
+
+.featured-events-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 25px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.organiser-section {
+    background: #eff6ff;
+    padding: 60px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.organiser-section h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.organiser-section p {
+    max-width: 650px;
+    color: var(--text-light);
+}
+
+.organiser-section a {
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+@media (max-width: 700px) {
+    .hero-section {
+        padding: 75px 25px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+    }
+
+    .organiser-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .search-section h2,
+    .featured-events-section h2 {
+        font-size: 25px;
+    }
+}

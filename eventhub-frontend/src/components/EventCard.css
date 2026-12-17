@@ -1,0 +1,49 @@
+
+.event-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.event-card-content {
+    padding: 22px;
+}
+
+.event-card h3 {
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+.event-date,
+.event-location {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.event-description {
+    font-size: 14px;
+    color: var(--text-light);
+    margin: 14px 0 20px;
+}
+
+.event-card-button {
+    padding: 10px 18px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.event-card-button:hover {
+    background: var(--primary-dark);
+}

@@ -54,6 +54,25 @@ const getMyEvents = async (req, res) => {
     }
 };
 
+// Get all published events for public viewing
+const getPublishedEvents = async (req, res) => {
+    try {
+        const events = await Event.find({
+            status: "published"
+        }).sort({ date: 1 });
+
+        res.status(200).json({
+            events
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve published events",
+            error: error.message
+        });
+    }
+};
+
 // Update event
 const updateEvent = async (req, res) => {
     try {
@@ -122,6 +141,7 @@ const deleteEvent = async (req, res) => {
 module.exports = {
     createEvent,
     getMyEvents,
+    getPublishedEvents,
     updateEvent,
     deleteEvent
 };

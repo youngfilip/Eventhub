@@ -1,45 +1,60 @@
+
 import { Link } from "react-router-dom";
 
+import FormContainer from "../../components/FormContainer";
+import Input from "../../components/Input";
+import Button from "../../components/Button";
+
+import "./Register.css";
+
 function Register() {
+    const handleSubmit = (event) => {
+        event.preventDefault();
+
+        // Backend registration integration will come later.
+    };
+
     return (
-        <div>
-            <h1>Create Your EventHub Account</h1>
-            <p>Join EventHub and start managing your events.</p>
+        <div className="auth-page">
+            <FormContainer
+                title="Create Your Account"
+                subtitle="Join EventHub and start creating experiences."
+                onSubmit={handleSubmit}
+                className="auth-card"
+            >
+                <Input
+                    label="Full Name"
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                />
 
-            <form>
-                <div>
-                    <label htmlFor="name">Full Name</label>
-                    <input
-                        type="text"
-                        id="name"
-                        placeholder="Enter your full name"
-                    />
-                </div>
+                <Input
+                    label="Email Address"
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                />
 
-                <div>
-                    <label htmlFor="email">Email Address</label>
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Enter your email"
-                    />
-                </div>
+                <Input
+                    label="Password"
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                />
 
-                <div>
-                    <label htmlFor="password">Password</label>
-                    <input
-                        type="password"
-                        id="password"
-                        placeholder="Create a password"
-                    />
-                </div>
+                <Button type="submit" size="large" className="auth-submit">
+                    Create Account
+                </Button>
 
-                <button type="submit">Create Account</button>
-            </form>
-
-            <p>
-                Already have an account? <Link to="/login">Login</Link>
-            </p>
+                <p className="auth-switch">
+                    Already have an account?{" "}
+                    <Link to="/login">Login</Link>
+                </p>
+            </FormContainer>
         </div>
     );
 }
