@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import api from "../../services/api";
 import SearchBar from "../../components/SearchBar";
@@ -12,6 +12,7 @@ import Alert from "../../components/Alert";
 import "./Home.css";
 
 function Home() {
+  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -121,7 +122,14 @@ function Home() {
         )}
 
         {!loading && !error && (
-          <EventGrid events={formattedEvents} />
+          <EventGrid
+            events={formattedEvents}
+            onEventClick={(event) => {
+              if (event.source === "eventhub" && event._id) {
+                navigate(`/events/${event._id}`);
+              }
+            }}
+          />
         )}
       </section>
 

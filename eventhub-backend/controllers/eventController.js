@@ -73,6 +73,32 @@ const getPublishedEvents = async (req, res) => {
     }
 };
 
+// Get a single published event by ID
+const getEventById = async (req, res) => {
+    try {
+        const event = await Event.findOne({
+            _id: req.params.id,
+            status: "published"
+        });
+
+        if (!event) {
+            return res.status(404).json({
+                message: "Event not found"
+            });
+        }
+
+        res.status(200).json({
+            event
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve event",
+            error: error.message
+        });
+    }
+};
+
 // Update event
 const updateEvent = async (req, res) => {
     try {
@@ -142,6 +168,7 @@ module.exports = {
     createEvent,
     getMyEvents,
     getPublishedEvents,
+    getEventById,
     updateEvent,
     deleteEvent
 };

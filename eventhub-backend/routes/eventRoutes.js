@@ -8,6 +8,7 @@ const {
     createEvent,
     getMyEvents,
     getPublishedEvents,
+    getEventById,
     updateEvent,
     deleteEvent
 } = require("../controllers/eventController");
@@ -17,6 +18,9 @@ router.post("/", protect, createEvent);
 
 // Get my events
 router.get("/my-events", protect, getMyEvents);
+
+// Get a single published event
+router.get("/:id", getEventById);
 
 // Update event
 router.put("/:id", protect, updateEvent);
