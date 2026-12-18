@@ -6,11 +6,28 @@ function EventCard({
     date,
     location,
     description,
-    onClick
+    onClick,
+    source,
+    sourceName,
+    externalUrl,
+    image
 }) {
     return (
         <article className="event-card">
+            {image && (
+                <img
+                    src={image}
+                    alt={title}
+                    className="event-card-image"
+                />
+            )}
+
             <div className="event-card-content">
+
+                <span className="event-source">
+                    {sourceName || "EventHub"}
+                </span>
+
                 <h3>{title}</h3>
 
                 <p className="event-date">
@@ -25,13 +42,25 @@ function EventCard({
                     {description}
                 </p>
 
-                <button
-                    type="button"
-                    className="event-card-button"
-                    onClick={onClick}
-                >
-                    View Event
-                </button>
+                {source === "openagenda" && externalUrl ? (
+                    <a
+                        href={externalUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="event-card-button"
+                    >
+                        View Original Event
+                    </a>
+                ) : (
+                    <button
+                        type="button"
+                        className="event-card-button"
+                        onClick={onClick}
+                    >
+                        View Event
+                    </button>
+                )}
+
             </div>
         </article>
     );
