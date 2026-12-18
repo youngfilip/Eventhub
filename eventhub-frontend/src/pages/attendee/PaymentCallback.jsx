@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
 import api from "../../services/api";
@@ -8,12 +8,18 @@ import Alert from "../../components/Alert";
 
 function PaymentCallback() {
   const [searchParams] = useSearchParams();
+  const verificationStarted = useRef(false);
 
   const [status, setStatus] = useState("verifying");
   const [message, setMessage] = useState("");
   const [order, setOrder] = useState(null);
 
   useEffect(() => {
+    if (verificationStarted.current) {
+      return;
+    }
+
+    verificationStarted.current = true;
     const verifyPayment = async () => {
       const reference = searchParams.get("reference");
 
