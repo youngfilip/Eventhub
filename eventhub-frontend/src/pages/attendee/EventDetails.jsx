@@ -17,6 +17,7 @@ function EventDetails() {
   const [attendeeName, setAttendeeName] = useState("");
   const [attendeeEmail, setAttendeeEmail] = useState("");
   const [checkoutLoading, setCheckoutLoading] = useState(false);
+  const [checkoutError, setCheckoutError] = useState("");
   const [loading, setLoading] = useState(true);
   const [ticketsLoading, setTicketsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -40,6 +41,54 @@ function EventDetails() {
       total + ticket.price * selectedTickets[ticket._id],
     0
   );
+
+  const handleCheckout = async () => {
+    setCheckoutError("");
+
+    if (!attendeeName.trim() || !attendeeEmail.trim()) {
+      setCheckoutError("Please enter your name and email address.");
+      return;
+    }
+
+    if (selectedTicketItems.length === 0) {
+      setCheckoutError("Please select at least one ticket.");
+      return;
+    }
+
+    try {
+      setCheckoutLoading(true);
+
+      // Create the attendee order
+      const orderResponse = await api.post("/orders", {
+        eventId: id,
+        attendeeName: attendeeName.trim(),
+        attendeeEmail: attendeeEmail.trim(),
+        paymentMethod: "paystack",
+        tickets: selectedTicketItems.map((ticket) => ({
+          ticketId: ticket._id,
+          quantity: selectedTickets[ticket._id]
+        }))
+      });
+
+      const orderId = orderResponse.data.order._id;
+
+      // Initialize Paystack payment
+      const paymentResponse = await api.post("/paystack/initialize", {
+        orderId
+      });
+
+      // Redirect to Paystack
+      window.location.href = paymentResponse.data.authorizationUrl;
+
+    } catch (error) {
+      setCheckoutError(
+        error.response?.data?.message ||
+        "Unable to start checkout. Please try again."
+      );
+
+      setCheckoutLoading(false);
+    }
+  };
 
   useEffect(() => {
     const fetchEvent = async () => {
@@ -267,8 +316,22 @@ function EventDetails() {
             </strong>
           </div>
         </div>
+
+        {checkoutError && (
+          <Alert type="error" message={checkoutError} />
+        )}
+
+        <button
+          type="button"
+          className="checkout-button"
+          onClick={handleCheckout}
+          disabled={checkoutLoading}
+        >
+          {checkoutLoading ? "Redirecting to Paystack..." : "Proceed to Payment"}
+        </button>
       </section>
     </div>
+
   );
 
 

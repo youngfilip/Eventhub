@@ -227,3 +227,26 @@
     border-color: #1d4ed8;
     box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
 }
+
+.checkout-button {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 20px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-button:hover {
+    background-color: #1d4ed8;
+}
+
+.checkout-button:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
