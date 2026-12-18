@@ -147,3 +147,83 @@
     background: #eff6ff;
     box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
 }
+
+/* Ticket Order Summary */
+
+.ticket-order-summary {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.ticket-order-summary h2 {
+    color: #172554;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.ticket-summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+    color: #475569;
+}
+
+.ticket-summary-item strong {
+    color: #172554;
+}
+
+.ticket-summary-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 20px;
+    margin-top: 10px;
+    font-size: 20px;
+    color: #1d4ed8;
+}
+
+/* Attendee Checkout Form */
+
+.attendee-checkout-form {
+    margin-top: 30px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.attendee-checkout-form h2 {
+    color: #172554;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.attendee-checkout-form label {
+    display: block;
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.attendee-checkout-form input {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.attendee-checkout-form input:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}

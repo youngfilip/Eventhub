@@ -14,6 +14,9 @@ function EventDetails() {
   const [event, setEvent] = useState(null);
   const [tickets, setTickets] = useState([]);
   const [selectedTickets, setSelectedTickets] = useState({});
+  const [attendeeName, setAttendeeName] = useState("");
+  const [attendeeEmail, setAttendeeEmail] = useState("");
+  const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [loading, setLoading] = useState(true);
   const [ticketsLoading, setTicketsLoading] = useState(true);
   const [error, setError] = useState("");
@@ -27,6 +30,16 @@ function EventDetails() {
       [ticketId]: selectedQuantity
     }));
   };
+
+  const selectedTicketItems = tickets.filter(
+    (ticket) => selectedTickets[ticket._id] > 0
+  );
+
+  const totalAmount = selectedTicketItems.reduce(
+    (total, ticket) =>
+      total + ticket.price * selectedTickets[ticket._id],
+    0
+  );
 
   useEffect(() => {
     const fetchEvent = async () => {
@@ -202,6 +215,58 @@ function EventDetails() {
             ))}
           </div>
         )}
+
+        {selectedTicketItems.length > 0 && (
+          <div className="attendee-checkout-form">
+            <h2>Attendee Details</h2>
+
+            <label>
+              Full Name:
+
+              <input
+                type="text"
+                value={attendeeName}
+                onChange={(e) => setAttendeeName(e.target.value)}
+                placeholder="Enter your full name"
+              />
+            </label>
+
+            <label>
+              Email Address:
+
+              <input
+                type="email"
+                value={attendeeEmail}
+                onChange={(e) => setAttendeeEmail(e.target.value)}
+                placeholder="Enter your email address"
+              />
+            </label>
+          </div>
+        )}
+        <div className="ticket-order-summary">
+          <h2>Order Summary</h2>
+
+          {selectedTicketItems.map((ticket) => (
+            <div className="ticket-summary-item" key={ticket._id}>
+              <span>
+                {ticket.name} × {selectedTickets[ticket._id]}
+              </span>
+
+              <strong>
+                {(ticket.price * selectedTickets[ticket._id]).toLocaleString()}{" "}
+                {event.currency || "NGN"}
+              </strong>
+            </div>
+          ))}
+
+          <div className="ticket-summary-total">
+            <strong>Total:</strong>
+
+            <strong>
+              {totalAmount.toLocaleString()} {event.currency || "NGN"}
+            </strong>
+          </div>
+        </div>
       </section>
     </div>
   );
