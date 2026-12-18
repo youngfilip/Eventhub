@@ -12,8 +12,11 @@ function EventDetails() {
   const { id } = useParams();
 
   const [event, setEvent] = useState(null);
+  const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [ticketsLoading, setTicketsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [ticketsError, setTicketsError] = useState("");
 
   useEffect(() => {
     const fetchEvent = async () => {
@@ -31,6 +34,27 @@ function EventDetails() {
     };
 
     fetchEvent();
+  }, [id]);
+
+  useEffect(() => {
+    const fetchTickets = async () => {
+      try {
+        const response = await api.get(
+          `/tickets/event/${id}/public`
+        );
+
+        setTickets(response.data.tickets);
+      } catch (error) {
+        setTicketsError(
+          error.response?.data?.message ||
+          "Unable to load ticket categories."
+        );
+      } finally {
+        setTicketsLoading(false);
+      }
+    };
+
+    fetchTickets();
   }, [id]);
 
   if (loading) {
@@ -111,6 +135,39 @@ function EventDetails() {
 
         </div>
       </article>
+
+      <section className="event-ticket-section">
+        <h2>Choose Your Tickets</h2>
+
+        {ticketsLoading ? (
+          <Loader message="Loading ticket categories..." />
+        ) : ticketsError ? (
+          <Alert type="error" message={ticketsError} />
+        ) : tickets.length === 0 ? (
+          <Alert
+            type="info"
+            message="No ticket categories are currently available."
+          />
+        ) : (
+          <div className="event-ticket-list">
+            {tickets.map((ticket) => (
+              <div className="event-ticket-card" key={ticket._id}>
+                <h3>{ticket.name}</h3>
+
+                <p>{ticket.description}</p>
+
+                <strong>
+                  {ticket.price.toLocaleString()} {event.currency || "NGN"}
+                </strong>
+
+                <p>
+                  {ticket.quantityAvailable} tickets available
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </div>
   );
 

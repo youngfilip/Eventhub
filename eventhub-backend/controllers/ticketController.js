@@ -85,6 +85,43 @@ const getEventTickets = async (req, res) => {
     }
 };
 
+
+// Get publicly available tickets for a published event
+const getPublicEventTickets = async (req, res) => {
+    try {
+        const event = await Event.findOne({
+            _id: req.params.eventId,
+            status: "published"
+        });
+
+        if (!event) {
+            return res.status(404).json({
+                message: "Published event not found"
+            });
+        }
+
+        const tickets = await Ticket.find({
+            event: event._id
+        });
+
+        const availableTickets = tickets.map((ticket) => ({
+            ...ticket.toObject(),
+            quantityAvailable: ticket.quantity - ticket.quantitySold
+        }));
+
+        res.status(200).json({
+            tickets: availableTickets
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Failed to retrieve available tickets",
+            error: error.message
+        });
+    }
+};
+
+
 // Update ticket category
 const updateTicket = async (req, res) => {
     try {
@@ -173,6 +210,7 @@ const deleteTicket = async (req, res) => {
 module.exports = {
     createTicket,
     getEventTickets,
+    getPublicEventTickets,
     updateTicket,
     deleteTicket
 };
