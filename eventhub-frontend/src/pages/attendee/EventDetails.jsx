@@ -13,10 +13,20 @@ function EventDetails() {
 
   const [event, setEvent] = useState(null);
   const [tickets, setTickets] = useState([]);
+  const [selectedTickets, setSelectedTickets] = useState({});
   const [loading, setLoading] = useState(true);
   const [ticketsLoading, setTicketsLoading] = useState(true);
   const [error, setError] = useState("");
   const [ticketsError, setTicketsError] = useState("");
+
+  const handleTicketQuantityChange = (ticketId, quantity) => {
+    const selectedQuantity = Number(quantity);
+
+    setSelectedTickets((previous) => ({
+      ...previous,
+      [ticketId]: selectedQuantity
+    }));
+  };
 
   useEffect(() => {
     const fetchEvent = async () => {
@@ -151,7 +161,11 @@ function EventDetails() {
         ) : (
           <div className="event-ticket-list">
             {tickets.map((ticket) => (
-              <div className="event-ticket-card" key={ticket._id}>
+              <div
+                className={`event-ticket-card ${selectedTickets[ticket._id] > 0 ? "selected" : ""
+                  }`}
+                key={ticket._id}
+              >
                 <h3>{ticket.name}</h3>
 
                 <p>{ticket.description}</p>
@@ -163,6 +177,27 @@ function EventDetails() {
                 <p>
                   {ticket.quantityAvailable} tickets available
                 </p>
+
+                <label>
+                  Quantity:
+
+                  <input
+                    type="number"
+                    min="0"
+                    max={ticket.quantityAvailable}
+                    value={selectedTickets[ticket._id] || 0}
+                    onChange={(e) =>
+                      handleTicketQuantityChange(
+                        ticket._id,
+                        Math.min(
+                          Math.max(0, Number(e.target.value)),
+                          ticket.quantityAvailable
+                        )
+                      )
+                    }
+                    disabled={ticket.quantityAvailable === 0}
+                  />
+                </label>
               </div>
             ))}
           </div>

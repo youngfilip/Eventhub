@@ -97,3 +97,53 @@
         gap: 12px;
     }
 }
+
+/* Ticket Categories */
+
+.event-ticket-section {
+    margin-top: 35px;
+}
+
+.event-ticket-section h2 {
+    color: #172554;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.event-ticket-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.event-ticket-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.event-ticket-card h3 {
+    color: #172554;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.event-ticket-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.event-ticket-card strong {
+    display: block;
+    color: #1d4ed8;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.event-ticket-card.selected {
+    border: 2px solid #1d4ed8;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+}
