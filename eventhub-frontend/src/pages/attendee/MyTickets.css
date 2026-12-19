@@ -1,0 +1,107 @@
+.my-tickets-page {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.my-tickets-page h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #1f2937;
+}
+
+.my-tickets-page > p {
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.my-tickets-page form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.my-tickets-page form input {
+    flex: 1;
+    padding: 13px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.my-tickets-page form button {
+    padding: 13px 22px;
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.my-tickets-page form button:hover {
+    background: #1d4ed8;
+}
+
+.ticket-list {
+    margin-top: 35px;
+}
+
+.ticket-list h2 {
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.digital-ticket {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid #2563eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.digital-ticket h3 {
+    color: #1d4ed8;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.digital-ticket p {
+    color: #4b5563;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.ticket-qr-code {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    margin-top: 12px;
+    padding: 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .my-tickets-page {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    .my-tickets-page form {
+        flex-direction: column;
+    }
+
+    .my-tickets-page form button {
+        width: 100%;
+    }
+
+    .digital-ticket {
+        padding: 18px;
+    }
+}

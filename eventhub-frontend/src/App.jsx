@@ -7,6 +7,7 @@ import Register from "./pages/auth/Register";
 import Footer from "./components/Footer";
 import EventDetails from "./pages/attendee/EventDetails";
 import PaymentCallback from "./pages/attendee/PaymentCallback";
+import MyTickets from "./pages/attendee/MyTickets";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Route path="/payment/callback" element={<PaymentCallback />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/my-tickets" element={<MyTickets />} />
       </Routes>
 
       <Footer />

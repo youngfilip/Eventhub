@@ -20,6 +20,10 @@ function Navbar() {
                         Login
                     </NavLink>
 
+                    <NavLink to="/my-tickets">
+                        My Tickets
+                    </NavLink>
+
                     <Button
                         onClick={() => window.location.href = "/register"}
                         size="medium"

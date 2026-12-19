@@ -51,6 +51,38 @@ const generateDigitalTickets = async (order, session = null) => {
     return digitalTickets;
 };
 
+// Retrieve digital tickets for an attendee using their email
+const getAttendeeTickets = async (req, res) => {
+    try {
+        const { email } = req.query;
+
+        if (!email) {
+            return res.status(400).json({
+                message: "Attendee email is required"
+            });
+        }
+
+        const tickets = await DigitalTicket.find({
+            attendeeEmail: email.trim().toLowerCase()
+        })
+            .populate("event", "title date location")
+            .populate("ticketCategory", "name price")
+            .sort({ createdAt: -1 });
+
+        return res.status(200).json({
+            count: tickets.length,
+            tickets
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Unable to retrieve attendee tickets",
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
-    generateDigitalTickets
+    generateDigitalTickets,
+    getAttendeeTickets
 };
