@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Html5QrcodeScanner } from "html5-qrcode";
 
 import api from "../../services/api";
@@ -7,11 +7,29 @@ import api from "../../services/api";
 import "./QRScanner.css";
 
 function QRScanner() {
+    const scannerRef = useRef(null);
+
     const [ticketCode, setTicketCode] = useState("");
     const [message, setMessage] = useState("");
     const [result, setResult] = useState("");
     const [ticketDetails, setTicketDetails] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [scannerActive, setScannerActive] = useState(false);
+
+    const stopScanner = async () => {
+        if (scannerRef.current) {
+            const scanner = scannerRef.current;
+            scannerRef.current = null;
+
+            try {
+                await scanner.clear();
+            } catch (error) {
+                console.error("Scanner cleanup failed:", error);
+            }
+        }
+
+        setScannerActive(false);
+    };
 
     const verifyTicket = async (code) => {
         const cleanedCode = code.trim();
@@ -56,19 +74,13 @@ function QRScanner() {
         }
     };
 
-    const handleScanSuccess = (decodedText) => {
-        const scanner = window.html5QrCodeScanner;
-
-        if (scanner) {
-            scanner.clear().catch(console.error);
-            window.html5QrCodeScanner = null;
-        }
-
-        verifyTicket(decodedText);
+    const handleScanSuccess = async (decodedText) => {
+        await stopScanner();
+        await verifyTicket(decodedText);
     };
 
     const startScanner = () => {
-        if (window.html5QrCodeScanner) return;
+        if (scannerRef.current || loading) return;
 
         setMessage("");
         setResult("");
@@ -83,10 +95,34 @@ function QRScanner() {
             false
         );
 
-        window.html5QrCodeScanner = scanner;
+        scannerRef.current = scanner;
+        setScannerActive(true);
 
-        scanner.render(handleScanSuccess, () => {});
+        scanner.render(
+            handleScanSuccess,
+            () => {}
+        );
     };
+
+    const scanNextTicket = async () => {
+        await stopScanner();
+
+        setMessage("");
+        setResult("");
+        setTicketDetails(null);
+        setTicketCode("");
+
+        startScanner();
+    };
+
+    useEffect(() => {
+        return () => {
+            if (scannerRef.current) {
+                scannerRef.current.clear().catch(console.error);
+                scannerRef.current = null;
+            }
+        };
+    }, []);
 
     return (
         <div className="qr-scanner-page">
@@ -101,14 +137,23 @@ function QRScanner() {
 
                 <div id="qr-reader"></div>
 
-                <button
-                    type="button"
-                    onClick={startScanner}
-                    disabled={loading}
-                    className="scanner-button"
-                >
-                    Start Camera Scanner
-                </button>
+                {!scannerActive && !message && (
+                    <button
+                        type="button"
+                        onClick={startScanner}
+                        disabled={loading}
+                        className="scanner-button"
+                    >
+                        Start Camera Scanner
+                    </button>
+                )}
+
+                {scannerActive && (
+                    <p className="scanner-active-message">
+                        Camera scanner is active. Position the
+                        attendee's QR code inside the scanning area.
+                    </p>
+                )}
 
                 <div className="manual-verification">
                     <h3>Verify Ticket Manually</h3>
@@ -120,6 +165,7 @@ function QRScanner() {
                         onChange={(event) =>
                             setTicketCode(event.target.value)
                         }
+                        disabled={loading}
                     />
 
                     <button
@@ -134,7 +180,13 @@ function QRScanner() {
 
                 {message && (
                     <div className={`scanner-result ${result}`}>
-                        {message}
+                        <strong>
+                            {result === "success"
+                                ? "Ticket Accepted"
+                                : "Verification Warning"}
+                        </strong>
+
+                        <p>{message}</p>
                     </div>
                 )}
 
@@ -193,6 +245,17 @@ function QRScanner() {
                             </p>
                         )}
                     </div>
+                )}
+
+                {message && (
+                    <button
+                        type="button"
+                        onClick={scanNextTicket}
+                        disabled={loading}
+                        className="scan-next-button"
+                    >
+                        Scan Next Ticket
+                    </button>
                 )}
 
             </div>

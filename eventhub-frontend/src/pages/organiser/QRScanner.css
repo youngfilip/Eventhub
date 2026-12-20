@@ -131,6 +131,60 @@
 }
 
 
+.scanner-active-message {
+    margin: 15px 0;
+    padding: 12px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.scanner-result {
+    text-align: left;
+}
+
+.scanner-result strong {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 16px;
+}
+
+.scanner-result p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.scan-next-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #15803d;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.scan-next-button:hover {
+    background: #166534;
+}
+
+.scan-next-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.scanner-result.error {
+    border: 1px solid #fecaca;
+}
+
+.scanner-result.success {
+    border: 1px solid #bbf7d0;
+}
+
 @media (max-width: 600px) {
     .qr-scanner-page {
         padding: 25px 12px;
