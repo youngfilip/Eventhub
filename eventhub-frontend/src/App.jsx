@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import EventDetails from "./pages/attendee/EventDetails";
 import PaymentCallback from "./pages/attendee/PaymentCallback";
 import MyTickets from "./pages/attendee/MyTickets";
+import QRScanner from "./pages/organiser/QRScanner";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/my-tickets" element={<MyTickets />} />
+        <Route path="/organiser/qr-scanner" element={<QRScanner />} />
       </Routes>
 
       <Footer />

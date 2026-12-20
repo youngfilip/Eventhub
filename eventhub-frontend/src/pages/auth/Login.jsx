@@ -1,17 +1,60 @@
 
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 
 import FormContainer from "../../components/FormContainer";
 import Input from "../../components/Input";
 import Button from "../../components/Button";
 
+import api from "../../services/api";
+
 import "./Login.css";
 
 function Login() {
-    const handleSubmit = (event) => {
+    const navigate = useNavigate();
+
+    const [formData, setFormData] = useState({
+        email: "",
+        password: ""
+    });
+
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (event) => {
+        const { name, value } = event.target;
+
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value
+        }));
+    };
+
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
-        // Backend login integration will come later.
+        setError("");
+        setLoading(true);
+
+        try {
+            const response = await api.post("/auth/login", formData);
+
+            localStorage.setItem("token", response.data.token);
+            localStorage.setItem(
+                "organiser",
+                JSON.stringify(response.data.organiser)
+            );
+
+            navigate("/organiser/qr-scanner");
+
+        } catch (error) {
+            setError(
+                error.response?.data?.message ||
+                "Login failed. Please try again."
+            );
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -27,7 +70,10 @@ function Login() {
                     type="email"
                     name="email"
                     placeholder="Enter your email"
+                    value={formData.email}
+                    onChange={handleChange}
                     required
+                    disabled={loading}
                 />
 
                 <Input
@@ -35,11 +81,21 @@ function Login() {
                     type="password"
                     name="password"
                     placeholder="Enter your password"
+                    value={formData.password}
+                    onChange={handleChange}
                     required
+                    disabled={loading}
                 />
 
-                <Button type="submit" size="large" className="auth-submit">
-                    Login
+                {error && <p className="auth-error">{error}</p>}
+
+                <Button
+                    type="submit"
+                    size="large"
+                    className="auth-submit"
+                    disabled={loading}
+                >
+                    {loading ? "Logging in..." : "Login"}
                 </Button>
 
                 <p className="auth-switch">

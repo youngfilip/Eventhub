@@ -87,6 +87,24 @@
     border-radius: 8px;
 }
 
+.download-ticket-button {
+    width: fit-content;
+    padding: 11px 18px;
+    margin-top: 10px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.download-ticket-button:hover {
+    background-color: #1d4ed8;
+}
+
 @media (max-width: 600px) {
     .my-tickets-page {
         margin: 25px auto;

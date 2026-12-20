@@ -1,0 +1,142 @@
+
+.qr-scanner-page {
+    min-height: 80vh;
+    padding: 50px 20px;
+    background: #f5f7fb;
+}
+
+.qr-scanner-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.qr-scanner-container h2 {
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.qr-scanner-container > p {
+    margin-bottom: 25px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+#qr-reader {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto 20px;
+}
+
+.scanner-button {
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.scanner-button:hover {
+    background: #1d4ed8;
+}
+
+.scanner-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.manual-verification {
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.manual-verification h3 {
+    margin-bottom: 15px;
+    color: #172554;
+}
+
+.manual-verification input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+.manual-verification input:focus {
+    border-color: #2563eb;
+}
+
+.scanner-result {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.scanner-result.success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.scanner-result.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+.ticket-details {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.ticket-details h3 {
+    margin-bottom: 18px;
+    color: #172554;
+    text-align: center;
+}
+
+.ticket-details p {
+    margin: 12px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #475569;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.ticket-details p:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.ticket-details strong {
+    color: #172554;
+}
+
+
+@media (max-width: 600px) {
+    .qr-scanner-page {
+        padding: 25px 12px;
+    }
+
+    .qr-scanner-container {
+        padding: 22px 16px;
+    }
+}

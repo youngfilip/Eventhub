@@ -12,11 +12,12 @@ const verifyTicket = async (req, res) => {
             });
         }
 
-        // Find a ticket belonging to this organiser
         const ticket = await DigitalTicket.findOne({
             ticketCode: ticketCode.trim(),
             organiser: req.organiserId
-        });
+        })
+            .populate("event", "title location date time")
+            .populate("ticketCategory", "name price");
 
         if (!ticket) {
             return res.status(404).json({
@@ -33,11 +34,11 @@ const verifyTicket = async (req, res) => {
 
         if (ticket.status === "cancelled") {
             return res.status(400).json({
-                message: "This ticket has been cancelled"
+                message: "This ticket has been cancelled",
+                ticket
             });
         }
 
-        // Mark ticket as used
         ticket.status = "used";
         ticket.checkedInAt = new Date();
         ticket.checkedInBy = req.organiserId;
